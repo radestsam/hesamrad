@@ -177,7 +177,7 @@
                         <h2>{{ $page->comparison['heading'] ?? 'How it compares' }}</h2>
 
                         @if (!empty($page->comparison['intro']))
-                            <p>{{ $page->comparison['intro'] }}</p>
+                            <p>{!! $page->withInlineLinks($page->comparison['intro']) !!}</p>
                         @endif
 
                         <div class="study__table">
