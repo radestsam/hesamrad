@@ -1,8 +1,8 @@
 ---
 extends: _layouts.case-study
 section: content
-title: 'HandyWeb: 100+ Free Online Tools That Run in Your Browser'
-description: 'HandyWeb is a free, open source set of 100+ online tools in Persian (Farsi) and English. No sign-up and no uploads: every tool runs in your browser.'
+title: 'HandyWeb: 150+ Free Online Tools That Run in Your Browser'
+description: 'HandyWeb is a free, open source set of 150+ online tools in Persian (Farsi) and English. No sign-up, no uploads: every tool runs in your browser, even offline.'
 contactHeading: 'Got something like this?'
 contactIntro: "Describe it in a paragraph. You'll get a straight answer about whether I'm the right person for it, including the times when I'm not."
 published: true
@@ -15,54 +15,44 @@ sector: 'Online tools, privacy'
 year: '2026 to Present'
 # The sort key for /work/. An integer, never rendered.
 launchYear: 2026
-duration: 'Version 1.0 released in 2026, with more tools on the way'
-summary: 'Compress a photo, merge two PDFs, clean up some JSON, turn a Jalali date into a Gregorian one. They''re small jobs, yet most sites that do them want your file on their server, an account, or your patience with a wall of ads. [HandyWeb](https://handyweb.ir) is a set of more than 100 free online tools that do all of it right in your browser. You don''t sign up, and nothing you type or open leaves your device. I built it first for Persian (Farsi) speakers in Iran, who often can''t reach the popular foreign tools at all, and every page works in English too. It''s open source under the Apache 2.0 license, and I designed and built all of it myself.'
+duration:
+summary: 'Compress a photo, merge two PDFs, make a QR code. They''re small jobs, but most sites that do them upload your file, ask you to sign up, or hide the button between ads. [HandyWeb](https://handyweb.ir) is a free set of more than 150 online tools that do these jobs in your browser. You don''t need an account, and your files never leave your device. I built it first for Persian (Farsi) speakers in Iran, who often can''t use the popular foreign tools, and every page also works in English. It''s open source under the Apache 2.0 license, and I designed and built all of it myself.'
 role: 'All of it. The product decisions, the design, every tool, the translations, the tests, the release pipeline, and the documentation.'
-problem: 'If you live in Iran, everyday web tools disappear on you all the time. Some foreign services block Iranian visitors because of sanctions. Others are filtered, painfully slow, or want a foreign credit card as soon as you outgrow the free tier. When the internet shuts down, they all go dark at once. The local sites that fill the gap tend to be thin, packed with ads, and vague about what happens to your files. And those files are personal: a scanned ID card, a signed contract, a pay slip. Persian text has its own problems that global tools never fixed. Type on an Arabic keyboard layout and you get Arabic ي and ك mixed in with Persian ی and ک, which breaks search and sorting. Half-spaces go missing, digits show up in three different scripts, and dates run on the Jalali (Persian) calendar. I wanted one place that handles all of that, keeps working when the international internet doesn''t, and never asks anyone to trust me with their files. It comes from the same place as [WBCP](https://hesamrad.com/work/wbcp/) and [nw](https://hesamrad.com/work/nwrk/): tools built to hold up for people in Iran when the connection gets bad.'
+problem: 'If you live in Iran, everyday web tools disappear on you all the time. Some foreign services block Iranian visitors because of sanctions. Others are filtered, very slow, or ask for a foreign credit card as soon as you need more than the free plan. When the internet shuts down, they all stop at once. The local sites that fill the gap are often thin, full of ads, and unclear about what happens to your files. And those files are personal: a scanned ID card, a signed contract, a pay slip. Persian text also has problems that global tools never fixed. An Arabic keyboard layout mixes Arabic ي and ك with Persian ی and ک, which breaks search and sorting. Half-spaces go missing, digits show up in three different scripts, and dates use the Jalali (Persian) calendar. I wanted one place that fixes all of that, keeps working when the international internet doesn''t, and never asks anyone to trust me with their files. It comes from the same idea as [WBCP](https://hesamrad.com/work/wbcp/) and [nw](https://hesamrad.com/work/nwrk/): tools that keep working for people in Iran when the connection is bad.'
 constraints:
-    - "Nothing leaves the device. Every tool does its work in the browser, whether it's an image, a PDF, a hash, or a password. If a tool needs a server, it doesn't ship."
-    - "Persian first, English too. Persian is the default and reads right to left. Every page, label, and error message exists in both languages, and code, hashes, and URLs stay left to right inside Persian text."
-    - "Fast on a weak connection. A lot of people in Iran browse on slow or patchy mobile data, so a page should never load code for tools you aren't using."
-    - "No server to run. A static site costs almost nothing to host, gives attackers very little to work with, and can move to a host inside Iran quickly."
-    - "One person maintains it. More than 100 tools is more than 100 things that can break, so the tests have to catch problems before visitors do."
+    - "Nothing leaves the device. Every tool does its work in the browser, whether it's a photo, a PDF, or a password. If a tool needs a server, it doesn't ship."
+    - "Persian first, English too. Persian is the default and reads right to left. Every page, label, and error message exists in both languages."
+    - "Fast on a weak connection. Many people in Iran use slow or unstable mobile data, so a page must never load code for tools you aren't using."
+    - "No server to run. A static site costs almost nothing to host, gives attackers very little to attack, and can move to a host inside Iran quickly."
+    - "One person maintains it. Every new tool is one more thing that can break, so the tests must find problems before visitors do."
 built:
-    - "More than 100 tools in ten categories: text, Persian, encoding, hashing and cryptography, developer, images, PDF, QR codes and barcodes, calculators, and network."
-    - "Persian (Farsi) tools for the problems global tools ignore. The [Persian text normalizer](https://handyweb.ir/en/tools/persian-normalizer/) swaps Arabic ي and ك for the Persian letters, strips stretched letters, converts digits, and shows you every change before you copy. There's also a [half-space (ZWNJ) fixer](https://handyweb.ir/en/tools/zwnj-fixer/), a punctuation fixer, a text direction fixer, a number to Persian words converter, and a [Jalali to Gregorian date converter](https://handyweb.ir/en/tools/jalali-converter/)."
-    - "Image tools that never upload anything. The [image compressor](https://handyweb.ir/en/tools/image-compressor/) shrinks photos on your device, and other tools resize, crop, rotate, convert, blur, watermark, strip hidden metadata, and make favicons."
-    - "PDF tools that run on your own machine. [Merge PDFs](https://handyweb.ir/en/tools/pdf-merge/), compress them, reorder pages, add a watermark, edit metadata, pull out the text, or turn pages into images and back."
-    - "Developer tools for everyday work: JSON, YAML, XML, and SQL formatters, a JWT decoder, a regex tester, a cron parser, a JSON schema validator, and more."
-    - "Security tools: a password generator, a password strength checker, TOTP codes, HMAC, SHA-256 hashes for text and files, and text encryption with a password, all built on the browser's Web Crypto API."
-    - "QR codes and barcodes. Make a [QR code](https://handyweb.ir/en/tools/qr-generator/) or a barcode, or read one. For QR codes you can change later and track scans, the tool points to [Peyvand](https://hesamrad.com/work/peyvand-internet-assistant/)."
-    - "A search box that understands Persian. Arabic ي and ك match their Persian forms, and Persian, Arabic, and Latin digits match each other. Press / or Ctrl+K on any page to use it."
-    - "Offline use. HandyWeb installs like an app. Open a tool once and it keeps working with no connection at all, and in Iran that's often exactly when people need it."
-    - "A \"Report a problem\" link on every tool. It opens a GitHub issue with the tool name and version filled in, and never with your input."
+    - "Everyday tools, without the upload. You can [compress an image](https://handyweb.ir/en/tools/image-compressor/), [resize a photo](https://handyweb.ir/en/tools/image-resize/), [merge PDF files](https://handyweb.ir/en/tools/pdf-merge/), [compress a PDF](https://handyweb.ir/en/tools/pdf-compress/), [convert a PDF to JPG](https://handyweb.ir/en/tools/pdf-to-images/), or [make a QR code](https://handyweb.ir/en/tools/qr-generator/). They work like the sites you already know, but your file stays on your device."
+    - "Private files stay private, for everyone. A scanned ID card, a contract, or a pay slip is processed in your browser. HandyWeb has no server that receives files, so nobody gets a copy, me included. You can [sign a PDF](https://handyweb.ir/en/tools/pdf-signature/), make an [invoice](https://handyweb.ir/en/tools/invoice-generator/) or a [resume](https://handyweb.ir/en/tools/resume-builder/), or [remove the location data from a photo](https://handyweb.ir/en/tools/image-metadata/) with the same peace of mind."
+    - "No account, no ads, and it works offline. You can install HandyWeb like an app, and a tool you opened once keeps working with no connection. That helps on a train or a bad hotel Wi-Fi, and it helps most in Iran, where the internet can shut down for days."
+    - "Safe for developers. Paste an API response into the [JSON formatter](https://handyweb.ir/en/tools/json-formatter/) or make a key with the [password generator](https://handyweb.ir/en/tools/password-generator/), and the data stays on your machine."
+    - "Tools for Persian text that are hard to find elsewhere. The [Persian text fixer](https://handyweb.ir/en/tools/persian-normalizer/) changes Arabic letters to Persian ones and makes the digits consistent, the [half-space fixer](https://handyweb.ir/en/tools/zwnj-fixer/) corrects word spacing, and the [Jalali to Gregorian date converter](https://handyweb.ir/en/tools/jalali-converter/) changes dates in both directions. They help anyone who works with Persian, from people in Iran to translators, researchers, and companies abroad."
+    - "Every page in English and Persian. You can switch the language on any page. For people in Iran, it also means a full set of tools that doesn't block Iranian visitors or ask for a foreign credit card."
 decisions:
     - choice: 'Prove the Privacy Claim With Tests'
-      why: 'Any site can say "we don''t store your files." HandyWeb has a test that opens every tool in both languages, runs it with sample input, and fails the build if a single request goes to another site, or if the input or result shows up in any request or in browser storage. A strict Content Security Policy blocks outside scripts, fonts, and requests on top of that. There are no analytics and no trackers. The only things the site stores are your theme and your language.'
-      cost: 'I can''t use any outside service, ever. No hosted fonts, no error tracking, no analytics, no convenient third-party widget.'
-    - choice: 'No Analytics at All'
-      why: 'Analytics would mean a third party sees which tools people use and when. For a site that promises your data stays put, that would be a contradiction. The list of popular tools on the home page is chosen by hand.'
-      cost: 'I have no idea how many people use HandyWeb or which tools they like. The only signals I get are GitHub stars and the problem reports people choose to send.'
-    - choice: 'Each Page Loads Only Its Own Tool'
-      why: 'The build has strict size limits, and CI fails when a page goes over them: 15 KB of start JavaScript on a page without a tool, 90 KB on a tool page, and 60 KB for each tool (compressed). Heavy libraries such as the PDF engine load only when you open a PDF. The tool screen is drawn into the HTML at build time, so the page doesn''t jump when the code arrives.'
-      cost: 'A few tools can''t fit. A PDF writer alone is about 250 KB, and the full password dictionary is about 860 KB. Each of those got its own approved limit, and loads only on the page that needs it.'
+      why: 'Any site can say "we don''t store your files." HandyWeb has a test that opens every tool in both languages and runs it with sample input. The build fails if the input or the result shows up in any network request or in browser storage, or if a request goes to any site other than the analytics hosts. A strict Content Security Policy, a browser rule that blocks outside code, also stops every other outside script, font, and request. The site stores your theme, your language, and the analytics cookies, and nothing you put into a tool.'
+      cost: 'I can''t use any other outside service. No hosted fonts, no error tracking, and no third-party widgets.'
+    - choice: 'Count Visits, Never Tool Data'
+      why: 'With no analytics at all, I couldn''t tell which tools people used or which ones to build next. So HandyWeb uses Google Analytics through Google Tag Manager, and it counts page views only. A separate test turns analytics on, runs real tools, and fails the build if any input or result reaches Google. The [privacy page](https://handyweb.ir/en/privacy/) lists what Google receives and how to block it.'
+      cost: 'Google now sees which pages people open, and the site sets the `_ga` cookies. I can never add a Tag Manager tag that reads page content or form fields.'
     - choice: 'Persian as the Default Language'
-      why: 'The site opens in Persian. Layout rules use logical directions (start and end, never left and right), and a check stops anything else, so both languages share one design. The fonts are self-hosted, and the fallback fonts are tuned to the same size, so the text barely moves when the real font loads.'
+      why: 'The site opens in Persian. The layout uses "start" and "end" instead of "left" and "right," so one design works in both directions, and a check blocks anything else. The fonts are hosted on the site, and the fallback fonts are set to the same size, so the text barely moves when the real font loads.'
       cost: 'Every string is written twice, and every tool is tested in both directions. A new tool takes longer to ship.'
-    - choice: 'Every Tool in Its Own Folder'
-      why: 'Each tool lives in one folder with its description, logic, tests, screen, and translations. A registry check fails the build when something is missing, such as a search title that''s too long or a translation that''s absent. That structure is what made it possible to ship more than 100 tools as one person, and it''s what makes it easy for someone else to add the next one.'
-      cost: 'Writing the structure, the checks, and the page generator came first, before there was a single tool to show anyone.'
     - choice: 'Open Source Under Apache 2.0'
-      why: 'A privacy promise you can''t check is only a promise. Anyone can [read the code on GitHub](https://github.com/radestsam/handyweb), run the privacy tests, and confirm that the site does what it says. Each tool page links to its own source at the exact release the site runs.'
+      why: 'A privacy promise you can''t check is only a promise. Anyone can [read the code on GitHub](https://github.com/radestsam/handyweb), run the privacy tests, and confirm that the site does what it says. Each tool page links to its own source code.'
       cost: 'It earns nothing. There are no ads and no paid plan, so every hour I spend on it is my own time.'
 comparison:
     heading: 'HandyWeb Compared With CyberChef and IT-Tools'
-    intro: '[CyberChef](https://gchq.github.io/CyberChef/) and [IT-Tools](https://it-tools.tech) are two well-loved open source tool collections that also run in the browser. Both are made for developers, and neither speaks Persian. HandyWeb also covers everyday jobs (photos, PDFs, Persian text) for people who have never heard of base64. The last column is the typical converter site. Popular ones like [iLovePDF](https://www.ilovepdf.com) and [TinyPNG](https://tinypng.com) do a great job, but they upload your file to their servers to do it.'
+    intro: '[CyberChef](https://gchq.github.io/CyberChef/) and [IT-Tools](https://it-tools.tech) are two popular open source tool collections that also run in the browser. Both are made for developers, and neither speaks Persian. HandyWeb also covers everyday jobs, such as photos, PDFs, and Persian text, for people who have never heard of base64. The last column is the typical converter site. Popular ones like [iLovePDF](https://www.ilovepdf.com) and [TinyPNG](https://tinypng.com) do a great job, but they upload your file to their servers to do it.'
     columns: ['Feature', 'HandyWeb', 'CyberChef', 'IT-Tools', 'Typical converter site']
     rows:
         - ['Runs in your browser', 'Yes', 'Yes', 'Yes', 'Usually not']
         - ['No sign-up', 'Yes', 'Yes', 'Yes', 'Varies']
-        - ['No ads or trackers', 'Yes', 'Yes', 'Yes', 'Rarely']
+        - ['No ads', 'Yes', 'Yes', 'Yes', 'Rarely']
         - ['Persian interface', 'Yes', 'No', 'No', 'Varies']
         - ['Persian text and Jalali date tools', 'Yes', 'No', 'No', 'Some']
         - ['PDF tools', 'Yes', 'No', 'No', 'Yes']
@@ -71,31 +61,19 @@ comparison:
         - ['Works offline', 'Yes', 'Download', 'Yes', 'No']
         - ['Open source', 'Yes', 'Yes', 'Yes', 'Rarely']
 limits:
-    - "It's new. Version 1.0 shipped on November 28, 2026. [CyberChef](https://gchq.github.io/CyberChef/) has been around since 2016, and some of my 100+ tools will have bugs nobody has hit yet. The report link on each tool page is there for exactly that."
     - "No recipes. CyberChef lets you chain steps, like decode base64, then decompress, then format. HandyWeb tools work one at a time, so for long chains of data work, CyberChef is still the better choice."
     - "Your device sets the limits. A huge PDF or a 50-megapixel photo is processed in your browser's memory, so an old phone can slow down or give up where a server would not."
-    - "The host is outside Iran. GitHub Pages serves the site today, and it can be hard to reach during a shutdown. Tools you opened before still work offline, and an Iranian mirror is planned. The build is static, so it can move quickly."
-    - "Some protections need a better host. GitHub Pages can't send custom security headers, so the Content Security Policy lives in each page. Two rules (frame-ancestors and Permissions-Policy) only work as real headers and aren't enforced yet."
-timeline:
-    - phase: 'Foundation'
-      detail: 'The workspaces, linting, tests, git hooks, and CI. Design tokens, self-hosted fonts, and themes. The tool registry, the page generator, the JavaScript size limits, and the first tool (SHA-256).'
-    - phase: 'Tools'
-      detail: 'Most of the catalog: text, encoding, developer, security, image, calculator, and QR tools. Browser tests on Chromium, Firefox, and WebKit, the offline service worker, and size-matched fallback fonts.'
-    - phase: 'Polish and Release'
-      detail: 'The rest of the PDF tools, a tool sidebar, server-drawn tool screens that stop layout shift, search titles and structured data, problem report links, and version 1.0.0 on November 28, 2026.'
-    - phase: 'Next'
-      detail: 'A mirror on a host inside Iran for shutdowns, real security headers, and more tools, chosen from the requests people send.'
 results:
-    - figure: '100+ tools'
-      caption: 'and growing, from Persian text and Jalali dates to PDFs, images, and developer work'
+    - figure: '150+ tools'
+      caption: 'for everyday jobs, in Persian and English, all free'
     - figure: '0 uploads'
       caption: 'your files and text stay in the browser, and a test checks every tool in both languages on every change'
     - figure: 'Multilingual'
       caption: 'Persian by default, right to left, with English on every page and room for more languages'
-    - figure: '10 categories'
-      caption: 'text, Persian, encoding, security, developer, images, PDF, QR codes, calculators, and network'
+    - figure: 'Offline'
+      caption: 'installs like an app, and a tool you opened once keeps working with no connection'
     - figure: '15 KB'
-      caption: 'the JavaScript limit for a page without a tool. Each tool loads only its own code'
+      caption: 'the most JavaScript a page without a tool may load, so pages open fast on slow mobile data'
     - figure: 'Free'
       caption: 'no sign-up, no ads, and open source under the Apache 2.0 license'
 review:
@@ -108,9 +86,9 @@ review:
 differently:
 cover:
     src: /assets/build/images/handyweb.jpg
-    alt: 'A 3D render of an open red toolbox with a white H badge, holding wrenches, a hammer, a screwdriver, pliers, and a power drill, on a soft pink background'
-    caption: 'One toolbox for everyday jobs: PDFs, images, QR codes, Persian text, developer work, and more'
-    credit: ''
+    alt: 'A workshop wall full of hanging pliers, screwdrivers, chisels, and wrenches, lit by two desk lamps above a wooden workbench'
+    caption: 'One place for the small jobs people do every day'
+    credit: 'https://unsplash.com/photos/workbench-with-tools-and-lamps-j8UApawyq_c'
 gallery: []
 stack:
 
