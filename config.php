@@ -891,8 +891,9 @@ return [
      *
      * The text is escaped first. Then each `[label](https://example.com)` turns
      * into a link. Only an address that starts with http:// or https:// turns
-     * into a link. Do not use this in a field that also feeds a meta tag
-     * (`summary`, `description`), because the tag shows the raw brackets.
+     * into a link. Do not put links in `description`, because it feeds a meta
+     * tag. `summary` can have links: use `withoutInlineLinks` where it feeds
+     * plain text, such as structured data and work cards.
      */
     'withInlineLinks' => function ($page, $text) {
         $html = htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
@@ -904,6 +905,17 @@ return [
         );
 
         return $page->withExternalLinksInNewTab($html);
+    },
+
+    /**
+     * Returns the text of a case study field as plain text, without links.
+     *
+     * Each `[label](https://example.com)` turns into its label. Use this where
+     * a field with links feeds plain text, such as structured data. The result
+     * is not escaped.
+     */
+    'withoutInlineLinks' => function ($page, $text) {
+        return preg_replace('/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/', '$1', (string)$text);
     },
 
     /**
