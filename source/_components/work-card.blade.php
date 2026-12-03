@@ -35,7 +35,9 @@
         <a href="{{ $study->getCanonicalUrl() }}">{{ $study->title }}</a>
     </h{{ $level }}>
 
-    <p class="work-card__summary">{{ $study->summary }}</p>
+    {{-- The summary can have links. Show the plain text, because the card has
+         one link only. --}}
+    <p class="work-card__summary">{{ $study->withoutInlineLinks($study->summary) }}</p>
 
     <p class="work-card__more">
         <span class="link-arrow">

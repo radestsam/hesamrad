@@ -70,7 +70,7 @@
             <h1 class="study__title">{{ $page->title }}</h1>
 
             @if ($page->summary)
-                <p class="lead study__summary">{{ $page->summary }}</p>
+                <p class="lead study__summary">{!! $page->withInlineLinks($page->summary) !!}</p>
             @endif
         </div>
 
@@ -496,7 +496,7 @@
         // The summary is the sentence a reader gets first, therefore it is the
         // better description. The front matter description is the fallback, and
         // it is what the search snippet already uses.
-        $studyDescription = trim((string) ($page->summary ?: $page->description));
+        $studyDescription = trim($page->withoutInlineLinks($page->summary ?: $page->description));
 
         if ($studyDescription !== '') {
             $study['description'] = $studyDescription;
