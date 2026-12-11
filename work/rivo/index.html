@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!</title>
+    
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Hesam Rad">
+    
+            <meta name="description" content="Rivo is a free, open source browser extension that puts a private to-do list on your new tab page. No sign-up, no tracking, and your tasks stay on your computer.">
+                <link rel="canonical" href="https://hesamrad.com/work/rivo/">
+    
+    
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+    
+    <script>
+        (function() {
+            var stored;
+            try {
+                stored = localStorage.getItem('theme');
+            } catch (error) {
+                // Safari in private mode throws an error on a read and on a write.
+            }
+            var explicit = stored === 'dark' || stored === 'light';
+            var theme = explicit
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('theme', theme);
+
+            /*
+             * The two theme-color tags above are scoped to the OS query, which
+             * is the right answer until the reader overrides it. A stored
+             * choice must win in the chrome as it does on the page, so the tag
+             * for the other theme goes and the one that stays loses its media
+             * attribute.
+             */
+            if (explicit) {
+                var wanted = theme === 'dark' ? '#000000' : '#ffffff';
+                var tags = document.querySelectorAll('meta[name="theme-color"]');
+                for (var i = 0; i < tags.length; i++) {
+                    if (tags[i].content.toLowerCase() === wanted) {
+                        tags[i].removeAttribute('media');
+                    } else {
+                        tags[i].parentNode.removeChild(tags[i]);
+                    }
+                }
+            }
+        })();
+    </script>
+
+    <meta property="og:title" content="Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hesamrad.com/work/rivo/">
+    <meta property="og:site_name" content="Hesam Rad">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:title" content="Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!">
+            <meta property="og:description" content="Rivo is a free, open source browser extension that puts a private to-do list on your new tab page. No sign-up, no tracking, and your tasks stay on your computer.">
+        <meta name="twitter:description" content="Rivo is a free, open source browser extension that puts a private to-do list on your new tab page. No sign-up, no tracking, and your tasks stay on your computer.">
+        <meta name="twitter:site" content="@radestsam">
+    <meta name="twitter:creator" content="@radestsam">
+
+    
+            <link rel="preload" as="image" href="https://hesamrad.com/assets/build/images/rivo.jpg">
+    
+    <meta property="og:image" content="https://hesamrad.com/assets/build/images/rivo.jpg">
+    <meta property="og:image:alt" content="Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!">
+            <meta property="og:image:width" content="1600">
+        <meta property="og:image:height" content="900">
+        <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hesamrad.com/assets/build/images/rivo.jpg">
+    <meta name="twitter:image:alt" content="Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://hesamrad.com/#person","name":"Hesam Rad","url":"https://hesamrad.com/","jobTitle":"Independent software engineer","email":"hesamrad.dev@gmail.com","sameAs":["https://linkedin.com/in/hesamrad","https://github.com/radestsam","https://x.com/radestsam","https://www.instagram.com/radestsam"],"knowsAbout":["Web application development","Laravel","Next.js","Software architecture"],"knowsLanguage":["English","Persian"]},{"@type":"WebSite","@id":"https://hesamrad.com/#website","url":"https://hesamrad.com/","name":"Hesam Rad","description":"Independent software engineer","inLanguage":"en","publisher":{"@id":"https://hesamrad.com/#person"}},{"@type":"WebPage","@id":"https://hesamrad.com/work/rivo/#webpage","url":"https://hesamrad.com/work/rivo/","name":"Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!","inLanguage":"en","isPartOf":{"@id":"https://hesamrad.com/#website"},"description":"Rivo is a free, open source browser extension that puts a private to-do list on your new tab page. No sign-up, no tracking, and your tasks stay on your computer.","mainEntity":{"@id":"https://hesamrad.com/work/rivo/#article"},"primaryImageOfPage":{"@id":"https://hesamrad.com/work/rivo/#primaryimage"},"breadcrumb":{"@id":"https://hesamrad.com/work/rivo/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://hesamrad.com/work/rivo/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hesamrad.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://hesamrad.com/work/"},{"@type":"ListItem","position":3,"name":"Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!","item":"https://hesamrad.com/work/rivo/"}]},{"@type":"Article","@id":"https://hesamrad.com/work/rivo/#article","name":"Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!","headline":"Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!","url":"https://hesamrad.com/work/rivo/","inLanguage":"en","author":{"@id":"https://hesamrad.com/#person"},"publisher":{"@id":"https://hesamrad.com/#person"},"isPartOf":{"@id":"https://hesamrad.com/work/rivo/#webpage"},"mainEntityOfPage":{"@id":"https://hesamrad.com/work/rivo/#webpage"},"description":"Most to-do apps ask for something before you can write \"buy milk\": an email address, a password, a subscription, or a copy of your list on their servers. Rivo asks for nothing. It's a free browser extension for Chrome, Edge, and Firefox that puts a short to-do list on your new tab page. You don't sign up, nothing is tracked, and your tasks stay in your browser. It speaks English and Persian, and the code is open source under the MIT license.","articleSection":"Productivity, privacy","temporalCoverage":"2026 to Present","image":{"@id":"https://hesamrad.com/work/rivo/#primaryimage"}},{"@type":"ImageObject","@id":"https://hesamrad.com/work/rivo/#primaryimage","url":"https://hesamrad.com/assets/build/images/rivo.jpg","width":1600,"height":900}]}</script>
+
+    <link rel="home" href="https://hesamrad.com">
+    <link rel="alternate" type="application/rss+xml" title="Hesam Rad"
+        href="https://hesamrad.com/feed.xml">
+    
+    <link rel="icon" href="https://hesamrad.com/favicon.ico" sizes="16x16 32x32 48x48">
+    
+    <link rel="icon" type="image/svg+xml" href="https://hesamrad.com/assets/build/images/logo.svg">
+    
+    <link rel="apple-touch-icon" href="https://hesamrad.com/assets/build/images/apple-touch-icon.png">
+        
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="/assets/build/Inter-Variable-DUFVAGfz.woff2">
+    <link rel="stylesheet" href="/assets/build/main-Dv1jvpDT.css">
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H516TJZR2S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-H516TJZR2S');
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+    <div class="shell site-header__inner">
+        <a class="brand" href="https://hesamrad.com" rel="home">Hesam Rad</a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+                                            <a class="site-nav__link " href="https://hesamrad.com"
+                    >Home</a>
+                                            <a class="site-nav__link is-active" href="https://hesamrad.com/work/"
+                     aria-current="page" >Work</a>
+                                            <a class="site-nav__link " href="https://hesamrad.com/services/"
+                    >Services</a>
+                                            <a class="site-nav__link " href="https://hesamrad.com/pricing/"
+                    >Pricing</a>
+                                            <a class="site-nav__link " href="https://hesamrad.com/blog/"
+                    >Blog</a>
+                    </nav>
+
+        <div class="header-actions">
+            
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                <span class="visually-hidden">Toggle color theme</span>
+                <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+</svg>
+                <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+</svg>
+            </button>
+
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+                <span class="visually-hidden">Toggle navigation</span>
+                <svg class="icon nav-toggle__icon nav-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+</svg>
+                <svg class="icon nav-toggle__icon nav-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <path d="M6 6l12 12M18 6L6 18"/>
+</svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+    
+    <main id="main" class="page-main" tabindex="-1">
+            <article class="shell section study">
+        <div class="study__head">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumbs__list">
+                            <li class="breadcrumbs__item">
+                                            <a class="breadcrumbs__link" href="https://hesamrad.com/">Home</a>
+                                    </li>
+                            <li class="breadcrumbs__item">
+                                            <a class="breadcrumbs__link" href="https://hesamrad.com/work/">Work</a>
+                                    </li>
+                            <li class="breadcrumbs__item">
+                                            
+                        <span class="breadcrumbs__current" aria-current="page">Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!</span>
+                                    </li>
+                    </ol>
+    </nav>
+
+            
+            <p class="case__meta">
+                <span>
+                                            My Own Product
+                                    </span>
+                                    <span>Productivity, privacy</span>
+                
+                                    <span class="tabular">2026 to Present</span>
+                            </p>
+
+            <h1 class="study__title">Rivo: A Private, Local, and Minimal To-Do List inside Your Favorite Browser!</h1>
+
+                            <p class="lead study__summary">Most to-do apps ask for something before you can write &quot;buy milk&quot;: an email address, a password, a subscription, or a copy of your list on their servers. <a href="https://radestsam.github.io/rivo/" target="_blank" rel="noopener noreferrer">Rivo</a> asks for nothing. It&#039;s a free browser extension for Chrome, Edge, and Firefox that puts a short to-do list on your new tab page. You don&#039;t sign up, nothing is tracked, and your tasks stay in your browser. It speaks English and Persian, and the code is open source under the MIT license.</p>
+                    </div>
+
+        
+        
+                    <figure class="study__cover">
+                
+                <div class="study__cover-frame ">
+                                            <img src="/assets/build/images/rivo.jpg" alt="A Firefox window on a Mac with Rivo on the new tab page: a short to-do list with one task checked off, in front of a soft orange glow" loading="eager"
+                            decoding="async" width="1600" height="900">
+                    
+                                    </div>
+
+                                    <figcaption>Rivo in Firefox, in place of the usual new tab page</figcaption>
+                            </figure>
+        
+        <div class="study__body">
+            <div class="study__main">
+                                    <section class="study__section">
+                        <h2>What was wrong</h2>
+                        <p>I wanted somewhere to write down the next few things I had to do. Every app I tried made that harder than it should be. One wanted an account before I could add my first task. Another synced my list to a company I knew nothing about. Most came with feeds, notifications, streaks, and a premium plan full of team features I&#039;ll never use. A to-do list is more personal than it looks. Mine holds work plans, doctor&#039;s appointments, and ideas I&#039;m not ready to share, and I don&#039;t want any of it in someone else&#039;s database. I also think the software you open every day should be software you&#039;re allowed to read and change. So I built the list I wanted: one that shows up every time I open a new tab and keeps everything on my computer. Rivo comes from the same place as <a href="https://hesamrad.com/work/handyweb/">HandyWeb</a> and <a href="https://hesamrad.com/work/nwrk/">nw</a>: small, free tools that keep your data with you.</p>
+                    </section>
+                
+                                    <section class="study__section">
+                        <h2>What made it awkward</h2>
+                        <ul class="card__list card__list--no">
+                                                            <li><span>Nothing leaves the browser. Rivo makes no network requests, so your tasks never go anywhere else.</span></li>
+                                                            <li><span>As few permissions as possible. The extension can store your tasks and nothing more. It can&#039;t see the sites you visit or read the pages you open.</span></li>
+                                                            <li><span>Clear at first sight. Someone who has never used a to-do app should understand Rivo the moment they see it.</span></li>
+                                                    </ul>
+                    </section>
+                
+                                    <section class="study__section">
+                        <h2>What I built</h2>
+                        <ul class="card__list card__list--yes">
+                                                            <li><span>A list that&#039;s already open. Rivo takes the place of the new tab page, so your tasks are in front of you every time you open a tab. There&#039;s no app to launch and nothing to sign in to.</span></li>
+                                                            <li><span>Only what a short list needs. Tasks, a checkbox, and a way to undo mistakes. Nothing to set up before you write your first task.</span></li>
+                                                            <li><span>Your tasks stay yours. Only you can see them, and you can save a backup file whenever you want.</span></li>
+                                                            <li><span>English and Persian. The whole interface works in both languages, with a full right-to-left layout for Persian.</span></li>
+                                                    </ul>
+                    </section>
+                
+                
+                                    <section class="study__section">
+                        <h2>Rivo Compared With Todoist, Microsoft To Do, and Other To-Do Apps</h2>
+
+                                                    <p><a href="https://www.todoist.com" target="_blank" rel="noopener noreferrer">Todoist</a>, <a href="https://to-do.office.com" target="_blank" rel="noopener noreferrer">Microsoft To Do</a>, and <a href="https://ticktick.com" target="_blank" rel="noopener noreferrer">TickTick</a> are the to-do apps most people know. They&#039;re full task managers, and they keep your tasks on their servers so they can sync them. <a href="https://momentumdash.com" target="_blank" rel="noopener noreferrer">Momentum</a> is the closest to Rivo: a new tab extension with a to-do list. It works without an account, but it runs analytics and stores your to-dos once you sign in. <a href="https://super-productivity.com" target="_blank" rel="noopener noreferrer">Super Productivity</a> is open source and private like Rivo, but it&#039;s a full app with time tracking, not a list on your new tab.</p>
+                        
+                        <div class="study__table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                                                                    <th scope="col">Feature</th>
+                                                                                    <th scope="col">Rivo</th>
+                                                                                    <th scope="col">Todoist</th>
+                                                                                    <th scope="col">Microsoft To Do</th>
+                                                                                    <th scope="col">Momentum</th>
+                                                                                    <th scope="col">Super Productivity</th>
+                                                                            </tr>
+                                </thead>
+                                <tbody>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">Opens on every new tab</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">Works without an account</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">No analytics or tracking</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">Syncs across devices</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">Every feature is free</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                            <tr>
+                                                                                                                                                <th scope="row">Open source</th>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--no" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">No</span>
+                                                                                                            </td>
+                                                                                                                                                                                                
+                                                    <td>
+                                                        <span class="mark mark--yes" aria-hidden="true"></span>
+                                                        <span class="visually-hidden">Yes</span>
+                                                                                                            </td>
+                                                                                                                                    </tr>
+                                                                    </tbody>
+                            </table>
+                        </div>
+                    </section>
+                
+                
+                                    <section class="study__section">
+                        <h2>Where it falls short</h2>
+                        <ul class="card__list card__list--no">
+                                                            <li><span>No encryption. Your tasks are stored as plain data in the browser. Removing the extension or clearing browser data deletes them, so export a backup first.</span></li>
+                                                            <li><span>Desktop only. Rivo runs on desktop Chrome, Edge, and Firefox. Brave and Vivaldi should work but haven&#039;t been tested, Safari support is planned, and mobile browsers aren&#039;t supported.</span></li>
+                                                            <li><span>One new tab extension at a time. If another extension already controls your new tab page, only one of them can win. Chrome also doesn&#039;t show Rivo in Incognito windows.</span></li>
+                                                            <li><span>No due dates or reminders. If you need those, or shared projects, Todoist or TickTick will serve you better. If you want Rivo&#039;s privacy with more features, try Super Productivity.</span></li>
+                                                    </ul>
+                    </section>
+                
+                
+                                    <section class="study__section">
+                        <h2>Decisions worth explaining</h2>
+
+                        <div class="study__decisions">
+                                                            <div class="decision">
+                                    <h3 class="decision__choice">No Server at All</h3>
+                                    <p class="decision__why">The safest data is data I never collect. Rivo keeps your tasks in the browser&#039;s own storage, so there&#039;s no backend, no user database, and nothing for anyone to break into. That&#039;s why the <a href="https://github.com/radestsam/rivo/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">privacy policy</a> is so short.</p>
+                                    <p class="decision__cost"><strong>The trade-off:</strong> There&#039;s no automatic sync. If you work on two computers, you move your list yourself with export and import.</p>
+                                </div>
+                                                            <div class="decision">
+                                    <h3 class="decision__choice">Fewer Features on Purpose</h3>
+                                    <p class="decision__why">Rivo skips due dates, projects, labels, feeds, and notifications. You see this list every time you open a tab, so it should take a glance to read. Each extra feature would slow that glance down and give the extension one more thing to store.</p>
+                                    <p class="decision__cost"><strong>The trade-off:</strong> If you plan large projects, Rivo won&#039;t be enough. It&#039;s made for the next few things on your plate.</p>
+                                </div>
+                                                            <div class="decision">
+                                    <h3 class="decision__choice">Free Software Under the MIT License</h3>
+                                    <p class="decision__why">You shouldn&#039;t have to take my word that Rivo keeps your tasks private. Anyone can <a href="https://github.com/radestsam/rivo" target="_blank" rel="noopener noreferrer">read the code on GitHub</a>, check that it sends nothing over the internet, build it from source, or change it to suit the way they work.</p>
+                                    <p class="decision__cost"><strong>The trade-off:</strong> It earns nothing. There are no ads and no paid plan, so the time I put into it is my own.</p>
+                                </div>
+                                                            <div class="decision">
+                                    <h3 class="decision__choice">One Codebase for Every Browser</h3>
+                                    <p class="decision__why">Rivo is written in TypeScript with <a href="https://wxt.dev" target="_blank" rel="noopener noreferrer">WXT</a>, a framework for building browser extensions. The same code produces one build for Chrome and Edge and another for Firefox. Unit tests and browser tests run before each release.</p>
+                                    <p class="decision__cost"><strong>The trade-off:</strong> Browser stores take their time. Rivo is waiting to be listed on the Firefox and Edge stores. Until it is, Chrome users install it from a GitHub release.</p>
+                                </div>
+                                                    </div>
+                    </section>
+                
+                
+                
+                
+                                    <section class="study__section">
+                        <h2>What changed</h2>
+                        <div class="stat-row study__results">
+                                                            <div class="stat">
+    <span class="stat__value tabular">
+        Private    </span>
+    <span class="stat__label">no account, no analytics, and no server that ever sees your tasks</span>
+</div>
+                                                            <div class="stat">
+    <span class="stat__value tabular">
+        Simple    </span>
+    <span class="stat__label">a short list on every new tab, with nothing else competing for your attention</span>
+</div>
+                                                            <div class="stat">
+    <span class="stat__value tabular">
+        Free    </span>
+    <span class="stat__label">and open source under the MIT license, so anyone can read or change the code</span>
+</div>
+                                                    </div>
+                    </section>
+                
+                
+                
+                            </div>
+
+            <aside class="study__aside">
+                <div class="study__facts">
+                    <dl>
+                        <dt>Client</dt>
+                        <dd>
+                                                            My Own Product
+                                                    </dd>
+
+                                                    <dt>Sector</dt>
+                            <dd>Productivity, privacy</dd>
+                        
+                                                    <dt>When</dt>
+                            <dd class="tabular">2026 to Present</dd>
+                        
+                        
+                                                    <dt>My part in it</dt>
+                            <dd>Everything. The product decisions, the design, the extension, the English and Persian interface, the tests, the website, and the documentation.</dd>
+                                            </dl>
+
+                    
+                                            <p class="mt-md">
+                            <a class="link-arrow" href="https://radestsam.github.io/rivo/" target="_blank" rel="noopener noreferrer">
+                                <span>See it live</span>
+                                <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+</svg>
+                            </a>
+                        </p>
+                                    </div>
+            </aside>
+        </div>
+
+        
+        
+            </article>
+
+    
+    
+            
+        <nav class="shell section" aria-label="Next case study">
+            <a class="next-post" href="https://hesamrad.com/work/wbcp/">
+                <span>
+                    <span class="next-post__label">Next case study</span>
+                    WBCP: Free reCAPTCHA Alternative for Iranian Websites
+                </span>
+                <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round" stroke-linejoin="round" focusable="false"
+     aria-hidden="true" >
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+</svg>
+            </a>
+        </nav>
+    
+                <section class="shell section" id="contact">
+        <div class="callout">
+            <h2>Got something like this?</h2>
+            <p>Describe it in a paragraph. You&#039;ll get a straight answer about whether I&#039;m the right person for it, including the times when I&#039;m not.</p>
+
+            <form class="form" method="POST" action="https://hello.hesamrad.com" data-contact-form>
+    
+    <input class="visually-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    
+    <input type="hidden" name="page" value="https://hesamrad.com/work/rivo/">
+
+    <noscript>
+        <p class="form__note form__note--warning">This form needs JavaScript to check you're not a bot. Email me
+            directly at <a href="mailto:hesamrad.dev@gmail.com">hesamrad.dev@gmail.com</a> and I'll pick it up
+            there.</p>
+    </noscript>
+
+    <p class="form__note">Three fields, and no budget question. We can work that out on the call.</p>
+
+    <div class="field">
+        <label class="field__label" for="contact-name">Your name</label>
+        <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" maxlength="200"
+            required>
+    </div>
+
+    <div class="field">
+        <label class="field__label" for="contact-email">Email</label>
+        <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="320"
+            required>
+    </div>
+
+    <div class="field">
+        <label class="field__label" for="contact-message">What needs building, or what is broken?</label>
+        <textarea class="field__input" id="contact-message" name="message" rows="6" maxlength="5000" required
+            aria-describedby="contact-message-hint"></textarea>
+        <p class="field__hint" id="contact-message-hint">A paragraph is plenty. What the business does, and what you
+            want to be true that isn't true today.</p>
+    </div>
+
+    
+    <div class="field cf-turnstile" data-sitekey="0x4AAAAAAEMSHcNbdcoTgz3f" data-theme="auto"
+        data-action="contact"></div>
+
+    <div class="btn-row">
+        <button class="btn btn--primary" type="submit">Send it</button>
+    </div>
+
+    
+    <p class="form__status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
+
+    <p class="form__fallback dim">
+        I use what you send here to reply, and nothing else. You're not added to any list. Or email me directly
+        at <a href="mailto:hesamrad.dev@gmail.com">hesamrad.dev@gmail.com</a>.
+    </p>
+</form>
+
+            </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="shell">
+        <div class="site-footer__top">
+            <div class="site-footer__brand">
+                <p class="site-footer__name">Hesam Rad</p>
+                <p class="site-footer__pitch">I'm an independent software engineer. I build complete products for businesses.</p>
+                <p><span class="availability">Available for new projects</span></p>
+            </div>
+
+                            
+                                    <nav class="footer-group" aria-label="Work with me">
+                        <p class="footer-group__title">Work with me</p>
+
+                        <ul class="footer-group__list">
+                                                            <li>
+                                    <a href="https://hesamrad.com/services/"
+                                        >Services</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/pricing/"
+                                        >Pricing</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/work/"
+                                        >Case studies</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/reviews/"
+                                        >Reviews</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/faq/"
+                                        >Questions</a>
+                                </li>
+                                                    </ul>
+                    </nav>
+                                            
+                                    <nav class="footer-group" aria-label="More">
+                        <p class="footer-group__title">More</p>
+
+                        <ul class="footer-group__list">
+                                                            <li>
+                                    <a href="https://hesamrad.com/about/"
+                                        >About</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/blog/"
+                                        >Blog</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://hesamrad.com/feed.xml"
+                                        >RSS feed</a>
+                                </li>
+                                                    </ul>
+                    </nav>
+                                            
+                                    <nav class="footer-group" aria-label="Elsewhere">
+                        <p class="footer-group__title">Elsewhere</p>
+
+                        <ul class="footer-group__list">
+                                                            <li>
+                                    <a href="mailto:hesamrad.dev@gmail.com"
+                                        >Email</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://linkedin.com/in/hesamrad"
+                                         target="_blank" rel="noopener noreferrer me" >LinkedIn</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://github.com/radestsam"
+                                         target="_blank" rel="noopener noreferrer me" >GitHub</a>
+                                </li>
+                                                    </ul>
+                    </nav>
+                                    </div>
+
+        <div class="site-footer__bottom">
+            
+            <p>&copy; 2017&ndash;<span data-current-year>2026</span> Hesam Rad. All rights
+                reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    
+    <script type="module" src="/assets/build/main-Do9ml_YW.js"></script>
+            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    </body>
+
+</html>
